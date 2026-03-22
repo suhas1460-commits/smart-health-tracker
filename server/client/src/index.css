@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+  
+  /* Light mode defaults */
+  body {
+    @apply bg-surface-50 text-surface-900;
+  }
+  
+  /* Dark mode */
+  .dark body, body.dark-body {
+    @apply bg-surface-950 text-surface-100;
+  }
+}
+
+@layer components {
+  /* === CARDS === */
+  .card {
+    @apply bg-white border border-surface-200/60 rounded-2xl p-6 shadow-card transition-all duration-300;
+  }
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+  .dark .card {
+    @apply bg-surface-900/80 border-surface-800 shadow-card-dark backdrop-blur-sm;
+  }
+  .dark .card:hover {
+    @apply shadow-card-dark-hover border-surface-700;
+  }
+
+  /* === BUTTONS === */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent-500 text-white px-5 py-2.5 rounded-xl font-semibold text-sm
+           shadow-sm hover:bg-accent-600 hover:shadow-glow-accent
+           active:scale-[0.98] transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-surface-100 text-surface-700 px-5 py-2.5 rounded-xl font-semibold text-sm
+           border border-surface-200 hover:bg-surface-200 hover:border-surface-300
+           active:scale-[0.98] transition-all duration-200;
+  }
+  .dark .btn-secondary {
+    @apply bg-surface-800 text-surface-300 border-surface-700 hover:bg-surface-700 hover:border-surface-600;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-surface-600 px-3 py-2 rounded-xl text-sm font-medium
+           hover:bg-surface-100 active:scale-[0.98] transition-all duration-200;
+  }
+  .dark .btn-ghost {
+    @apply text-surface-400 hover:bg-surface-800;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 text-danger-500 px-3 py-2 rounded-xl text-sm
+           hover:bg-danger-500/10 active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* === INPUTS === */
+  .input {
+    @apply w-full px-4 py-2.5 bg-white border border-surface-200 rounded-xl text-sm text-surface-900
+           placeholder:text-surface-400
+           focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500
+           transition-all duration-200;
+  }
+  .dark .input {
+    @apply bg-surface-800/50 border-surface-700 text-surface-100 placeholder:text-surface-500
+           focus:ring-accent-500/30 focus:border-accent-500;
+  }
+
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  /* === STAT CARDS === */
+  .stat-card {
+    @apply card flex items-center gap-4 p-5;
+  }
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  }
+
+  /* === BADGE === */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success {
+    @apply badge bg-success-500/10 text-success-600;
+  }
+  .dark .badge-success {
+    @apply bg-success-500/15 text-success-400;
+  }
+  .badge-warning {
+    @apply badge bg-warning-500/10 text-warning-600;
+  }
+  .badge-danger {
+    @apply badge bg-danger-500/10 text-danger-600;
+  }
+  .badge-info {
+    @apply badge bg-info-500/10 text-info-600;
+  }
+  .dark .badge-info {
+    @apply bg-info-500/15 text-info-400;
+  }
+
+  /* === TOOLTIP === */
+  .tooltip-wrapper {
+    @apply relative group;
+  }
+  .tooltip {
+    @apply absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 text-xs font-medium
+           bg-surface-900 text-white rounded-lg opacity-0 pointer-events-none
+           group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap;
+  }
+  .dark .tooltip {
+    @apply bg-surface-100 text-surface-900;
+  }
+
+  /* === SKELETON === */
+  .skeleton {
+    @apply bg-surface-200 rounded-xl animate-pulse;
+  }
+  .dark .skeleton {
+    @apply bg-surface-800;
+  }
+
+  /* === GLASS CARD (subtle glassmorphism) === */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-surface-200/40 rounded-2xl shadow-card transition-all duration-300;
+  }
+  .dark .glass-card {
+    @apply bg-surface-900/60 border-surface-800/60 shadow-card-dark;
+  }
+
+  /* Legacy compatibility */
+  .card-pastel-blue  { @apply card; }
+  .card-pastel-green { @apply card; }
+  .card-pastel-pink  { @apply card; }
+  .card-pastel-orange { @apply card; }
+  .glass-button { @apply btn-ghost; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-surface-400; }
+.dark ::-webkit-scrollbar-thumb { @apply bg-surface-700; }
+.dark ::-webkit-scrollbar-thumb:hover { @apply bg-surface-600; }
+
+/* Smooth page transitions */
+#root {
+  @apply min-h-screen;
+}
